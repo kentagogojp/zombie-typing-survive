@@ -49,7 +49,7 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 .go-row{display:flex;flex-wrap:wrap;gap:8px 12px}.go-row .best{background:#170b10d9;border-radius:6px;padding:0 18px;min-height:44px;display:flex;align-items:center;gap:6px}
 #res,#pau{background:#170b10d6;justify-content:safe center;align-items:center;text-align:center}
 .x{display:flex;align-items:center;min-height:58px;padding:8px 24px;border-radius:6px;background:#000;color:#fff;border:2px solid #fff;font-weight:900;font-size:18px;text-decoration:none}.x:hover{background:#fff;color:#000}.x:focus-visible{outline:3px solid var(--taxi);outline-offset:2px}
-#res .go-row{justify-content:center}
+#res .go-row{justify-content:center}#home{min-height:58px;padding:8px 24px;font-size:18px}
 #res .n{font:400 clamp(64px,min(15vw,19vh),136px)/.95 var(--disp);color:var(--taxi)}
 #res .n small{font-size:.3em;color:var(--ink);margin-left:.25em}
 #res dl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;margin:0}
@@ -95,7 +95,7 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
     <h2 id="rt"></h2><p id="rs"></p><p class="new" id="rn">ハイスコア更新</p>
     <p class="n"><b id="rk" style="font-weight:400">0</b><small>体撃破</small></p>
     <dl id="rd"></dl><p class="best">ハイスコア <b id="rb">0</b> 体</p>
-    <div class="go-row"><button id="again" class="go">もう一度(スペースキー)</button><a id="xpost" class="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet">結果をXに投稿</a></div>
+    <div class="go-row"><button id="again" class="go">もう一度(スペースキー)</button><a id="xpost" class="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet">結果をXに投稿</a><button id="home">最初の画面に戻る</button></div>
   </section>
 </main>
 <section id="panel">
@@ -291,7 +291,7 @@ addEventListener("keydown",e=>{
   if(mode==="title")start();else if(mode==="pause")show("play");else if(mode==="result")again()});
 addEventListener("blur",pause);document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 document.addEventListener("click",e=>{if(e.detail&&e.target.closest?.("button"))document.activeElement?.blur()});
-$("start").onclick=start;$("again").onclick=again;$("resume").onclick=()=>show("play");$("pbtn").onclick=pause;
+$("start").onclick=start;$("again").onclick=again;$("home").onclick=()=>show("title");$("resume").onclick=()=>show("play");$("pbtn").onclick=pause;
 $("quit").onclick=()=>{mode="play";end(false);$("rt").textContent="ここまでの結果"};
 $("snd").onclick=()=>{sound=!sound;$("snd").textContent=sound?"音 オン":"音 オフ";$("snd").setAttribute("aria-pressed",sound)};
 const setS=s=>{scheme=s;$("gh").setAttribute("aria-pressed",s==="h");$("gn").setAttribute("aria-pressed",s==="n");try{localStorage.setItem(KEY+"-s",s)}catch{}};
