@@ -74,7 +74,11 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 #how{height:100%;overflow:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 36px;align-content:safe center}
 #panel:has(#how:not([hidden])){height:auto;min-height:clamp(212px,34vh,262px);max-height:52vh;display:grid}#how{width:100%}
 #how p{margin:0 0 6px;max-width:44em}#how .set{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#how .gap{margin-top:12px}.tag{background:var(--ink);color:#22121a;font-weight:900;border-radius:4px;padding:4px 10px;font-size:14px}
+.modes{display:flex;background:#170b10e6;border-radius:8px;padding:4px;gap:4px}
+.modes button{background:none;color:var(--dim);padding:8px 16px 8px 12px}.modes button:hover{background:#3b1d28}
+.modes button::before{content:"✓";margin-right:6px;visibility:hidden}
+.modes button[aria-pressed=true]{background:var(--ink);color:#22121a;font-weight:900}.modes button[aria-pressed=true]::before{visibility:visible}
+.tag{background:var(--ink);color:#22121a;font-weight:900;border-radius:4px;padding:4px 10px;font-size:14px}
 #hud .tag{padding:8px 10px;align-self:center}
 #how small{font-size:14px;color:var(--dim);display:block}
 #how .by{grid-column:1/-1;max-width:none;margin:0;font-size:13px;line-height:1.5;text-align:center;color:var(--dim)}.by span{display:inline-block}
@@ -94,6 +98,7 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
   <section id="ttl" class="ov">
     <h1><span>ゾンビタイピング</span><em>サバイブ</em></h1>
     <div class="go-row"><button id="start" class="go">スタート(スペースキー)</button><p class="best"><span><span id="tm">通常モード</span>の記録</span><b id="tb">0</b>体<span id="tc"></span></p></div>
+    <div class="modes" id="modes" role="group" aria-label="モードの選択"><button id="mn" aria-pressed="true">通常モード</button><button id="mp" aria-pressed="false">練習モード</button></div>
   </section>
   <section id="pau" class="ov" hidden><h2>一時停止中</h2><button id="resume" class="go">再開(スペースキー)</button><button id="quit">やめて結果を見る</button></section>
   <section id="res" class="ov" hidden>
@@ -107,7 +112,7 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
   <div id="how">
     <div><p>文章をローマ字で打つと、1打ごとに弾が1発出ます。ゾンビが主人公に届く前に撃ち倒し、文章の最後まで生き延びてください。<span id="dn">打ち間違えると足の速いゾンビが現れ、文章の後半は一度に2体出ます。500打ごとに、10発ゾンビだけの群れが襲来します。</span><span id="dp" hidden>練習モードは、ゾンビの体力が低く、高速ゾンビと強い群れが出ません。最後まで文章を読む練習に。</span></p>
     <small>記号も打ちます。「、」は , 「。」は . 「ー」は - 「」は [ ] です。Escキーで一時停止。キーボードが必要です。スペースキーが効かないときは画面を一度クリックしてください。</small></div>
-    <div><p>モード</p><div class="set"><button id="mn" aria-pressed="true">通常モード</button><button id="mp" aria-pressed="false">練習モード</button></div><p class="gap">ローマ字の見本(どちらで打っても正解)</p><div class="set"><button id="gh" aria-pressed="true">ヘボン式 shi</button><button id="gn" aria-pressed="false">日本式 si</button></div></div>
+    <div><p>ローマ字の見本(どちらで打っても正解)</p><div class="set"><button id="gh" aria-pressed="true">ヘボン式 shi</button><button id="gn" aria-pressed="false">日本式 si</button></div></div>
     <p class="by"><span>匿名コメント#0（kentagogojp）／</span><span>AIで制作しています</span></p>
   </div>
   <div id="play" hidden>
@@ -450,7 +455,9 @@ function resize(){const r=$("stage").getBoundingClientRect();if(r.width<2||r.hei
 const demo=[{k:0,look:0},{k:1,look:0},{k:2,look:0}].map((d,i)=>({...d,hp:1,max:1,pend:0,y:[512,512,518][i],ph:i*2,hit:0,dead:0}));
 function draw(){g.setTransform(1,0,0,1,0,0);if(!bg)return;g.drawImage(bg,0,0);
   const q=G&&G.shake&&!calm?G.shake*7:0;g.setTransform(SC*DPR,0,0,SC*DPR,rnd(-q,q),(H-560)*SC*DPR+rnd(-q,q));
-  if(mode==="title"){demo.forEach((z,i)=>{z.ph=i*2+now*(i===2?1.6:2.6);z.x=W-[330,215,85][i]*Math.min(1,W/1000);zombie(g,z)});hero(g,0,0);return}
+  if(mode==="title"){demo.forEach((z,i)=>{z.ph=i*2+now*(i===2?1.6:2.6);z.x=W-[330,215,85][i]*Math.min(1,W/1000);zombie(g,z)});
+    // 主人公の顔がモードのボタンに隠れないよう、最初の画面だけ右へずらす
+    const mr=$("modes").getBoundingClientRect().right/SC+45-(HERO-45);g.save();g.translate(Math.max(0,mr),0);hero(g,0,0);g.restore();return}
   let done=false;for(const z of G.z){if(!done&&z.y>GY+10){hero(g,G.recoil,G.aim);done=true}zombie(g,z)}if(!done)hero(g,G.recoil,G.aim);
   for(const b of G.b)if(b.x>HERO+120){limb(g,3.5,"#ffcb1c",b.x-60*Math.cos(b.a),b.y-60*Math.sin(b.a),b.x,b.y);limb(g,2,"#fffbe8",b.x-24*Math.cos(b.a),b.y-24*Math.sin(b.a),b.x,b.y)}
   for(const f of G.fx)if(f.q==="s"){g.fillStyle="#ffcb1c";g.fillRect(f.x,f.y,7,3)}else oval(g,"#a3121f",f.x,f.y,f.r,f.r);
