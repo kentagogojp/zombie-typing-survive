@@ -71,11 +71,13 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 #ra{flex:none}
 #rom .b{color:var(--dim)}#rom .b b{color:var(--taxi);text-decoration:underline;text-underline-offset:6px}
 #bar{flex:none;height:5px;background:#3b1d28;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--taxi)}
-#how{height:100%;overflow:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 36px;align-content:center}
+#how{height:100%;overflow:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 36px;align-content:safe center}
+#panel:has(#how:not([hidden])){height:auto;min-height:clamp(212px,34vh,262px);max-height:52vh;display:grid}#how{width:100%}
 #how p{margin:0 0 6px;max-width:44em}#how .set{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #how small{font-size:14px;color:var(--dim);display:block}
+#how .by{grid-column:1/-1;max-width:none;margin:0;font-size:13px;line-height:1.5;text-align:center;color:var(--dim)}.by span{display:inline-block}
 @media(max-width:620px){#how{grid-template-columns:minmax(0,1fr);align-content:start}#hud .o{display:none}#hud{gap:12px}#hud div{font-size:13px}#rom{font-size:20px}}
-@media(max-height:560px){#panel{height:176px}#txt{line-height:1.9}}
+@media(max-height:560px){#panel{height:176px}#panel:has(#how:not([hidden])){overflow:auto}#txt{line-height:1.9}}
 @media(prefers-reduced-motion:reduce){#txt{transition:none}}
 </style>
 </head>
@@ -103,6 +105,7 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
     <div><p>文章をローマ字で打つと、1打ごとに弾が1発出ます。ゾンビが主人公に届く前に撃ち倒し、文章の最後まで生き延びてください。打ち間違えると足の速いゾンビが現れ、文章の後半は一度に2体出ます。500打ごとに、10発ゾンビだけの群れが襲来します。</p>
     <small>記号も打ちます。「、」は , 「。」は . 「ー」は - 「」は [ ] です。Escキーで一時停止。キーボードが必要です。スペースキーが効かないときは画面を一度クリックしてください。</small></div>
     <div><p>ローマ字の見本(どちらで打っても正解)</p><div class="set"><button id="gh" aria-pressed="true">ヘボン式 shi</button><button id="gn" aria-pressed="false">日本式 si</button></div></div>
+    <p class="by"><span>匿名コメント#0（kentagogojp）／</span><span>AIで制作しています</span></p>
   </div>
   <div id="play" hidden>
     <div id="win"><div id="txt" lang="ja"></div></div>
