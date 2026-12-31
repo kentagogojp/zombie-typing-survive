@@ -74,8 +74,11 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 #how{height:100%;overflow:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 36px;align-content:safe center}
 #panel:has(#how:not([hidden])){height:auto;min-height:clamp(212px,34vh,262px);max-height:52vh;display:grid}#how{width:100%}
 #how p{margin:0 0 6px;max-width:44em}#how .set{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#how .gap{margin-top:12px}.tag{background:var(--ink);color:#22121a;font-weight:900;border-radius:4px;padding:4px 10px;font-size:14px}
+#hud .tag{padding:8px 10px;align-self:center}
 #how small{font-size:14px;color:var(--dim);display:block}
 #how .by{grid-column:1/-1;max-width:none;margin:0;font-size:13px;line-height:1.5;text-align:center;color:var(--dim)}.by span{display:inline-block}
+@media(max-width:900px){#tc{display:none}}
 @media(max-width:620px){#how{grid-template-columns:minmax(0,1fr);align-content:start}#hud .o{display:none}#hud{gap:12px}#hud div{font-size:13px}#rom{font-size:20px}}
 @media(max-height:560px){#panel{height:176px}#panel:has(#how:not([hidden])){overflow:auto}#txt{line-height:1.9}}
 @media(prefers-reduced-motion:reduce){#txt{transition:none}}
@@ -85,16 +88,16 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 <main id="stage">
   <canvas id="cv" aria-label="ニューヨークの裏路地。左に主人公、右からゾンビが迫る"></canvas>
   <div id="hud" hidden>
-    <div class="k">撃破<b id="hk">0</b></div><div>文字数<b id="hc">0</b></div><div class="o">ハイスコア<b id="hb">0</b></div><div>ミス<b id="hm">0</b></div><span></span>
+    <div class="k">撃破<b id="hk">0</b></div><div>文字数<b id="hc">0</b></div><div class="o">ハイスコア<b id="hb">0</b></div><div>ミス<b id="hm">0</b></div><span></span><div class="tag" id="hm2">通常モード</div>
     <button id="snd" aria-pressed="true">音 オン</button><button id="pbtn">一時停止</button>
   </div>
   <section id="ttl" class="ov">
     <h1><span>ゾンビタイピング</span><em>サバイブ</em></h1>
-    <div class="go-row"><button id="start" class="go">スタート(スペースキー)</button><p class="best">ハイスコア <b id="tb">0</b> 体<span id="tc"></span></p></div>
+    <div class="go-row"><button id="start" class="go">スタート(スペースキー)</button><p class="best"><span><span id="tm">通常モード</span>の記録</span><b id="tb">0</b>体<span id="tc"></span></p></div>
   </section>
   <section id="pau" class="ov" hidden><h2>一時停止中</h2><button id="resume" class="go">再開(スペースキー)</button><button id="quit">やめて結果を見る</button></section>
   <section id="res" class="ov" hidden>
-    <h2 id="rt"></h2><p id="rs"></p><p class="new" id="rn">ハイスコア更新</p>
+    <p class="tag" id="rm">通常モード</p><h2 id="rt"></h2><p id="rs"></p><p class="new" id="rn">ハイスコア更新</p>
     <p class="n"><b id="rk" style="font-weight:400">0</b><small>体撃破</small></p>
     <dl id="rd"></dl><p class="best">ハイスコア <b id="rb">0</b> 体</p>
     <div class="go-row"><button id="again" class="go">もう一度(スペースキー)</button><a id="xpost" class="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet">結果をXに投稿</a><button id="home">最初の画面に戻る</button></div>
@@ -102,9 +105,9 @@ h2{margin:0;font:400 clamp(28px,5vw,48px)/1.1 var(--disp)}
 </main>
 <section id="panel">
   <div id="how">
-    <div><p>文章をローマ字で打つと、1打ごとに弾が1発出ます。ゾンビが主人公に届く前に撃ち倒し、文章の最後まで生き延びてください。打ち間違えると足の速いゾンビが現れ、文章の後半は一度に2体出ます。500打ごとに、10発ゾンビだけの群れが襲来します。</p>
+    <div><p>文章をローマ字で打つと、1打ごとに弾が1発出ます。ゾンビが主人公に届く前に撃ち倒し、文章の最後まで生き延びてください。<span id="dn">打ち間違えると足の速いゾンビが現れ、文章の後半は一度に2体出ます。500打ごとに、10発ゾンビだけの群れが襲来します。</span><span id="dp" hidden>練習モードは、ゾンビの体力が低く、高速ゾンビと強い群れが出ません。最後まで文章を読む練習に。</span></p>
     <small>記号も打ちます。「、」は , 「。」は . 「ー」は - 「」は [ ] です。Escキーで一時停止。キーボードが必要です。スペースキーが効かないときは画面を一度クリックしてください。</small></div>
-    <div><p>ローマ字の見本(どちらで打っても正解)</p><div class="set"><button id="gh" aria-pressed="true">ヘボン式 shi</button><button id="gn" aria-pressed="false">日本式 si</button></div></div>
+    <div><p>モード</p><div class="set"><button id="mn" aria-pressed="true">通常モード</button><button id="mp" aria-pressed="false">練習モード</button></div><p class="gap">ローマ字の見本(どちらで打っても正解)</p><div class="set"><button id="gh" aria-pressed="true">ヘボン式 shi</button><button id="gn" aria-pressed="false">日本式 si</button></div></div>
     <p class="by"><span>匿名コメント#0（kentagogojp）／</span><span>AIで制作しています</span></p>
   </div>
   <div id="play" hidden>
@@ -186,11 +189,17 @@ function toChar(e){let k=e.key;
 const $=i=>document.getElementById(i),cv=$("cv"),g=cv.getContext("2d");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TYPES=[{hp:5,sec:25,sz:1,n:"5発"},{hp:10,sec:29,sz:1.17,n:"10発"},{hp:20,sec:48,sz:1.75,n:"20発"},{hp:6,sec:8,sz:1,n:"6発"}]; // 最後はミスで出る足の速いゾンビ;
+// モードごとの設定。出現数・間隔・速さは共通で、違いはここだけ
+const MODES={
+  normal:{name:"通常モード",key:"zombie-typing-best-v1",normalZombieHp:5,strongZombieHp:10,bossZombieHp:20,spawnFastZombieOnMiss:true,enableStrongHorde:true},
+  practice:{name:"練習モード",key:"zombie-typing-best-practice-v1",normalZombieHp:3,strongZombieHp:5,bossZombieHp:10,spawnFastZombieOnMiss:false,enableStrongHorde:false}};
+let level="normal",M=MODES.normal;
+const hpOf=k=>[M.normalZombieHp,M.strongZombieHp,M.bossZombieHp,TYPES[3].hp][k];
 const HERO=150,REACH=62,GY=505;
 let W=1280,H=560,SC=1,DPR=1,bg=null,mode="title",G=null,best={kills:0,chars:0},sound=true,now=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function newGame(){return{ty:new Typer(),z:[],b:[],fx:[],t:0,kills:0,by:[0,0,0,0],missAt:-9,warn:0,late:[],rush:false,rushT:0,hits:0,miss:0,bud:4,next:0,bossAt:45,rate:0,recoil:0,shake:0,flash:0,aim:0,over:0,seg:0,chars:0,log:""}}
-function spawn(k,x){const T=TYPES[k],z={k,hp:T.hp,max:T.hp,pend:0,x:x??W+50*T.sz,y:rnd(478,540),ph:rnd(0,6),v:rnd(.9,1.12),look:Math.floor(rnd(0,4)),hit:0,dead:0};
+function spawn(k,x){const T=TYPES[k],z={k,hp:hpOf(k),max:hpOf(k),pend:0,x:x??W+50*T.sz,y:rnd(478,540),ph:rnd(0,6),v:rnd(.9,1.12),look:Math.floor(rnd(0,4)),hit:0,dead:0};
   z.y=k===2?rnd(500,530):k===3?rnd(534,546):z.y;G.z.push(z);G.z.sort((a,b)=>a.y-b.y);if(k===2)sfx("boss");if(k===1&&G.rush)z.v*=DASH;return z}
 const base=t=>1.6+2.5*Math.min(1,t/600);       // 1秒あたりに現れるゾンビの体力。10分かけて増える
 const pick=t=>Math.random()<Math.min(.42,.12+t/900)?1:0;
@@ -198,7 +207,7 @@ const pick=t=>Math.random()<Math.min(.42,.12+t/900)?1:0;
 const packSize=()=>G.ty.pos<K.length*.5?1:2;
 const RELIEF=.8;  // 高速ゾンビの体力のうち、この割合だけ通常の出現を減らす
 const COOL=1.5;    // この秒数以内に続いたミスは1回分と数える
-function punish(){if(G.t-G.missAt<COOL)return;G.missAt=G.t;const n=packSize();G.bud-=TYPES[3].hp*n*RELIEF;G.warn=1.3;G.warnN=n;
+function punish(){if(!M.spawnFastZombieOnMiss||G.t-G.missAt<COOL)return;G.missAt=G.t;const n=packSize();G.bud-=TYPES[3].hp*n*RELIEF;G.warn=1.3;G.warnN=n;
   for(let i=0;i<n;i++)G.late.push(i*.35)}
 function shoot(){
   const G_=G;let tg=null;for(const lim of [W*.92,W-6]){for(const z of G.z)if(!z.dead&&z.hp-z.pend>0&&z.x<lim&&(!tg||z.x<tg.x))tg=z;if(tg)break}
@@ -212,14 +221,14 @@ function hit(z,x,y){z.pend--;z.hp--;z.hit=1;z.x+=z.k===2?.8:2.5;
     for(let i=0;i<10+z.k*8;i++)G.fx.push({q:"b",x,y,vx:rnd(-160,260),vy:rnd(-300,40),l:rnd(.4,.9),r:rnd(3,7)})}}
 // 襲来: EVERY打ごとに、LEN打のあいだ10発ゾンビだけが多めに現れる。回を追うごとにGROWずつ勢いが増す
 const EVERY=500,LEN=120,PUSH=1.15,GROW=.03,DASH=1.5;   // DASH: 襲来中に出た10発ゾンビの速さの倍率
-const rushing=()=>G.hits>=EVERY&&G.hits%EVERY<LEN;
+const rushing=()=>M.enableStrongHorde&&G.hits>=EVERY&&G.hits%EVERY<LEN;
 function step(dt){G.t+=dt;
   const rush=rushing();if(rush&&!G.rush){G.rushT=2.2;G.next=1;sfx("boss")}else if(!rush&&G.rush)G.next=pick(G.t);G.rush=rush;G.rushT=Math.max(0,G.rushT-dt);
   const ending=G.ty.done;
   if(!ending){G.rate*=Math.exp(-dt/8);
     const seen=Math.min(8,Math.max(3,G.t)),D=Math.max(base(G.t),.82*G.rate/seen);
     G.bud+=D*dt*(rush?PUSH+GROW*Math.floor(G.hits/EVERY):1);
-    let free=0;for(const z of G.z)if(!z.dead)free+=z.hp-z.pend;
+    let free=0;for(const z of G.z)if(!z.dead)free+=(z.hp-z.pend)*TYPES[z.k].hp/z.max; // 通常モードの体力に換算し、補充の条件をそろえる
     if(!rush&&G.t>G.bossAt&&G.bud>6){spawn(2);G.bud-=20;G.bossAt=G.t+rnd(48,66)-Math.min(20,G.t/30)}
     else if(G.bud>=TYPES[G.next].hp){spawn(G.next);G.bud-=TYPES[G.next].hp;G.next=rush?1:pick(G.t)}
     else if(free<8+4.5*G.rate/seen)spawn(rush?1:0)}   // 速く打つ人の弾が余らないように補充
@@ -270,16 +279,22 @@ function end(clear){if(mode!=="play")return;
   const m=Math.floor(G.t/60),s=Math.floor(G.t%60),all=G.hits+G.miss;
   $("rd").innerHTML=[["打った文字数",G.chars+"文字"],["キーを打った数",G.hits+"打"],["正確さ",(all?Math.floor(1000*G.hits/all)/10:0)+"%"],["速さ",Math.round(G.hits/Math.max(1,G.t)*60)+"打/分"],["時間",m+"分"+s+"秒"],["通常 / 強化 / ボス / 高速",G.by.join(" / ")]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
   // 投稿画面を開くだけで、投稿するかどうかは本人がXで決める
-  $("xpost").href="https://x.com/intent/tweet?"+new URLSearchParams({text:`ゾンビを${G.kills}体撃破！\n${clear?"最後まで打ち切って生還":`文章の${Math.floor(100*G.ty.pos/K.length)}%で力尽きた`}（${Math.round(G.hits/Math.max(1,G.t)*60)}打/分・正確さ${all?Math.floor(1000*G.hits/all)/10:0}%）\n`,url:PAGE,hashtags:"ゾンビタイピングサバイブ"}).toString().replace(/\+/g,"%20");
+  $("xpost").href="https://x.com/intent/tweet?"+new URLSearchParams({text:`${level==="practice"?"【練習モード】":""}ゾンビを${G.kills}体撃破！\n${clear?"最後まで打ち切って生還":`文章の${Math.floor(100*G.ty.pos/K.length)}%で力尽きた`}（${Math.round(G.hits/Math.max(1,G.t)*60)}打/分・正確さ${all?Math.floor(1000*G.hits/all)/10:0}%）\n`,url:PAGE,hashtags:"ゾンビタイピングサバイブ"}).toString().replace(/\+/g,"%20");
   show("result");resAt=performance.now();showBest();sfx(clear?"win":"lose")}
 const PAGE="https://kentagogojp.github.io/zombie-typing-survive/";let resAt=0;
 const again=()=>{if(performance.now()-resAt>900)start()};
 function showBest(){$("tb").textContent=best.kills;$("tc").textContent=best.kills?`(${best.chars}文字)`:"";$("rb").textContent=best.kills}
 /* ハイスコア: このブラウザに保存 */
-const KEY="zombie-typing-best-v1";
+const KEY="zombie-typing-best-v1";   // 見本の設定の保存名にも使うので変えない
 const okBest=o=>o&&Number.isFinite(o.kills)&&Number.isFinite(o.chars);
-function saveBest(){try{localStorage.setItem(KEY,JSON.stringify(best))}catch{}}
-try{const o=JSON.parse(localStorage.getItem(KEY));if(okBest(o))best={kills:o.kills,chars:o.chars}}catch{}
+function saveBest(){try{localStorage.setItem(M.key,JSON.stringify(best))}catch{}}
+function setLevel(l){level=l;M=MODES[l];best={kills:0,chars:0};
+  try{const o=JSON.parse(localStorage.getItem(M.key));if(okBest(o))best={kills:o.kills,chars:o.chars}}catch{}
+  try{localStorage.setItem(KEY+"-mode",l)}catch{}
+  $("mn").setAttribute("aria-pressed",l==="normal");$("mp").setAttribute("aria-pressed",l==="practice");
+  $("dn").hidden=l!=="normal";$("dp").hidden=l==="normal";$("tm").textContent=$("hm2").textContent=$("rm").textContent=M.name;showBest()}
+$("mn").onclick=()=>setLevel("normal");$("mp").onclick=()=>setLevel("practice");
+{let l="normal";try{if(localStorage.getItem(KEY+"-mode")==="practice")l="practice"}catch{}setLevel(l)}
 
 addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -358,7 +373,7 @@ function zombie(c,z){const T=TYPES[z.k],s=T.sz*(1+(z.y-505)/420),p=z.ph,sw=Math.
   for(const d of [-5,0,5])limb(c,3.4*w,sk,ex-24,ey-4+Math.sin(p*1.2)*5,ex-35,ey-6+d+Math.sin(p*1.2)*5);
   c.restore();
   if(!z.dead){const hw=(z.k===2?74:44),y=z.y-(z.k===1?186:174)*s;c.fillStyle="#170b10cc";c.fillRect(z.x-hw/2-2,y-2,hw+4,9);c.fillStyle=z.k>1?"#ff4b36":"#ffcb1c";c.fillRect(z.x-hw/2,y,hw*Math.max(0,z.hp/z.max),5)
-    if(mode==="title"){c.font='900 22px "Zen Kaku Gothic New",sans-serif';c.textAlign="center";c.fillStyle="#170b10";c.fillRect(z.x-32,y-32,64,30);c.fillStyle="#fff3ea";c.fillText(T.n,z.x,y-9)}}}
+    if(mode==="title"){c.font='900 22px "Zen Kaku Gothic New",sans-serif';c.textAlign="center";c.fillStyle="#170b10";c.fillRect(z.x-32,y-32,64,30);c.fillStyle="#fff3ea";c.fillText(hpOf(z.k)+"発",z.x,y-9)}}}
 function hero(c,r,a){c.save();c.translate(HERO,GY+10);oval(c,"#0d060a88",0,2,46,9);
   const k=-r*5,br=Math.sin(now*2.2)*1.2;
   limb(c,17,"#2a3140",-4,-70,-24,-38,-30,-6);limb(c,12,"#140f12",-32,-4,-18,-3);
